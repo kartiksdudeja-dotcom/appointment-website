@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Visit - KD Asset Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="https://kdassetbuilder.com" class="logo">
+          <img src="https://storage.googleapis.com/property-media/homescarealtors.acolead.com/logo/WhatsApp_Image_2025-06-14_at_1.15.31_PM-removebg-preview.png" alt="KD Asset Builder">
+        </a>
+        <nav class="nav">
+          <a href="https://kdassetbuilder.com" class="nav-link">Home</a>
+          <a href="https://kdassetbuilder.com/#projects" class="nav-link">Projects</a>
+          <a href="https://kdassetbuilder.com/#why-choose-us" class="nav-link">Why Choose Us</a>
+          <a href="https://kdassetbuilder.com/#testimonials" class="nav-link">Testimonials</a>
+        </nav>
+        <div class="header-btns">
+          <a href="https://kdassetbuilder.com/#enquiry" class="btn btn-outline">Enquiry</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="https://kdassetbuilder.com" class="mobile-nav-link">Home</a>
+    <a href="https://kdassetbuilder.com/#projects" class="mobile-nav-link">Projects</a>
+    <a href="https://kdassetbuilder.com/#why-choose-us" class="mobile-nav-link">Why Choose Us</a>
+    <a href="https://kdassetbuilder.com/#testimonials" class="mobile-nav-link">Testimonials</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Schedule Your Property Visit</h1>
+      <p>Book an appointment with our expert team to explore your dream property</p>
+    </div>
+  </section>
+
+  <!-- Main Booking Form -->
+  <main class="main">
+    <div class="container">
+      <div class="booking-card">
+        <!-- Accordion Header -->
+        <div class="card-header accordion-header" id="formAccordionHeader" onclick="toggleBookingForm()" style="cursor: pointer;">
+          <div class="header-icon">
+            <img src="https://storage.googleapis.com/property-media/homescarealtors.acolead.com/logo/WhatsApp_Image_2025-06-14_at_1.15.31_PM-removebg-preview.png" alt="KD Asset Builder" class="kd-logo">
+          </div>
+          <div class="header-text">
+            <h2>Book a Visit</h2>
+            <p>Fill in your details to schedule a property visit</p>
+          </div>
+          <div class="accordion-icon collapsed">
+            <i class="fas fa-chevron-down"></i>
+          </div>
+        </div>
+
+        <!-- Form Container (Collapsible) -->
+        <div class="form-container collapsed" id="formContainer">
+          <form id="appointmentForm" class="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name <span class="required">*</span></label>
+              <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="Enter your email">
+              </div>
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-container">
+              <input type="checkbox" id="useWhatsApp" checked>
+              <span class="checkmark"></span>
+              Use this contact number for WhatsApp
+            </label>
+          </div>
+
+          <div class="form-group whatsapp-field" id="whatsappGroup" style="display: none;">
+            <label>WhatsApp Number</label>
+            <div class="phone-group">
+              <select id="whatsappCountryCode" class="country-select">
+                <option value="+91">IN +91</option>
+                <option value="+1">US +1</option>
+                <option value="+44">UK +44</option>
+                <option value="+971">UAE +971</option>
+              </select>
+              <div class="input-group flex-grow">
+                <input type="tel" id="whatsappNumber" name="whatsappNumber" placeholder="WhatsApp number">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row three-col">
+            <div class="form-group">
+              <label>Company</label>
+              <div class="input-group">
+                <i class="fas fa-briefcase"></i>
+                <input type="text" id="company" name="company" placeholder="Company name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Designation</label>
+              <div class="input-group">
+                <i class="fas fa-id-card"></i>
+                <input type="text" id="designation" name="designation" placeholder="Your designation">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Budget</label>
+              <div class="input-group">
+                <i class="fas fa-indian-rupee-sign"></i>
+                <select id="budget" name="budget" class="budget-select" required>
+                  <option value="">Select budget</option>
+                  <option value="Below 50L">Below 50L</option>
+                  <option value="50L - 1Cr">50L - 1Cr</option>
+                  <option value="1Cr - 2Cr">1Cr - 2Cr</option>
+                  <option value="2Cr - 5Cr">2Cr - 5Cr</option>
+                  <option value="5Cr - 10Cr">5Cr - 10Cr</option>
+                  <option value="10Cr+">10Cr+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Date <span class="required">*</span></label>
+              <div class="input-group">
+                <i class="fas fa-calendar"></i>
+                <input type="date" id="preferredDate" name="preferredDate" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Preferred Time <span class="required">*</span></label>
+              <div class="time-input-wrapper">
+                <div class="input-group">
+                  <i class="fas fa-clock"></i>
+                  <input type="time" id="preferredTime" name="preferredTime" required>
+                </div>
+                <div class="time-adjusters" id="timeAdjusters" style="display: none;">
+                  <div class="time-adjuster">
+                    <label>Hours</label>
+                    <div class="adjuster-controls">
+                      <button type="button" class="adjuster-btn minus" onclick="adjustTime('hour', -1)">
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <span id="hourDisplay" class="time-display">10</span>
+                      <button type="button" class="adjuster-btn plus" onclick="adjustTime('hour', 1)">
+                        <i class="fas fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="time-adjuster">
+                    <label>Minutes</label>
+                    <div class="adjuster-controls">
+                      <button type="button" class="adjuster-btn minus" onclick="adjustTime('minute', -1)">
+                        <i class="fas fa-minus"></i>
+                      </button>
+                      <span id="minuteDisplay" class="time-display">00</span>
+                      <button type="button" class="adjuster-btn plus" onclick="adjustTime('minute', 1)">
+                        <i class="fas fa-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Preferred Language</label>
+            <div class="language-options">
+              <label class="lang-option">
+                <input type="radio" name="preferredLanguage" value="English" checked>
+                <span>English</span>
+              </label>
+              <label class="lang-option">
+                <input type="radio" name="preferredLanguage" value="Hindi">
+                <span>Hindi</span>
+              </label>
+              <label class="lang-option">
+                <input type="radio" name="preferredLanguage" value="Marathi">
+                <span>Marathi</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="resetForm()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+        </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <h4>Call Us</h4>
+            <p>+91 98345 06815</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <h4>Email Us</h4>
+            <p>realtorshomesca@gmail.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-location-dot"></i>
+          <div>
+            <h4>Visit Us</h4>
+            <p>Office No 103-106, Icon Tower, Wakad, Pune</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="https://storage.googleapis.com/property-media/homescarealtors.acolead.com/logo/WhatsApp_Image_2025-06-14_at_1.15.31_PM-removebg-preview.png" alt="KD Asset Builder">
+          <p>Homesca Realtors Private Limited, Office No 103,104,106, Icon Tower, Wakad, Pune, Maharashtra</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="https://kdassetbuilder.com">Home</a>
+          <a href="https://kdassetbuilder.com/#projects">Projects</a>
+          <a href="https://kdassetbuilder.com/policy-terms?footerpage=privacy">Privacy Policy</a>
+        </div>
+        <div class="footer-social">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/p/KD-Asset-Builder" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/kdassetbuilder" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/kdassetbuilder" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@kdassetbuilder" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 KD Asset Builder. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Button -->
+  <a href="https://wa.me/918080624998?text=Hi%2C%20I'm%20interested%20in%20your%20real%20estate%20projects%20listed%20on%20the%20KD%20Asset%20Builder%20website.%20Please%20share%20more%20details." class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Header Info Modal -->
+  <div class="modal" id="headerModal">
+    <div class="modal-content header-modal-content">
+      <button class="modal-close-btn" onclick="closeHeaderModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="header-modal-body">
+        <div class="header-modal-logo">
+          <img src="https://storage.googleapis.com/property-media/homescarealtors.acolead.com/logo/WhatsApp_Image_2025-06-14_at_1.15.31_PM-removebg-preview.png" alt="KD Asset Builder">
+        </div>
+        <h2>Welcome to KD Asset Builder</h2>
+        <p>Schedule your property visit with our expert team</p>
+        
+        <div class="features-list">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <div>
+              <h4>Expert Guidance</h4>
+              <p>Get personalized guidance from our real estate experts</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-calendar-check"></i>
+            <div>
+              <h4>Easy Scheduling</h4>
+              <p>Book your appointment at your preferred date and time</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <h4>Quick Response</h4>
+              <p>Our team will contact you to confirm your appointment</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-star"></i>
+            <div>
+              <h4>Premium Projects</h4>
+              <p>Explore our exclusive real estate portfolio</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" onclick="closeHeaderModal()">
+            <i class="fas fa-arrow-down"></i> Start Booking
+          </button>
+          <a href="https://kdassetbuilder.com" class="btn btn-outline" target="_blank">
+            <i class="fas fa-globe"></i> Visit Website
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <div class="modal-icon success">
+        <i class="fas fa-check"></i>
+      </div>
+      <h3>Appointment Booked!</h3>
+      <p>Your visit has been scheduled successfully. Our team will contact you shortly.</p>
+      <button class="btn btn-primary" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <!-- Error Modal -->
+  <div class="modal" id="errorModal">
+    <div class="modal-content">
+      <div class="modal-icon error">
+        <i class="fas fa-times"></i>
+      </div>
+      <h3>Something went wrong!</h3>
+      <p id="errorMessage">Please try again later.</p>
+      <button class="btn btn-primary" onclick="closeModal()">OK</button>
+    </div>
+  </div>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

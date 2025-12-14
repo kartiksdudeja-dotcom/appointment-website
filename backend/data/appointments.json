@@ -1,0 +1,45 @@
+{
+  "appointments": [
+    {
+      "_id": "2",
+      "propertyCode": "gr",
+      "fullName": "KARTIK DUDEJA",
+      "countryCode": "+91",
+      "contactNumber": "917678620823",
+      "useWhatsApp": true,
+      "whatsappCountryCode": "+91",
+      "whatsappNumber": "",
+      "email": "kartiiksdudeja@gmail.com",
+      "company": "43fdb",
+      "designation": "b dfb",
+      "budget": "fbf",
+      "preferredDate": "2025-12-15",
+      "preferredTime": "10:00",
+      "preferredLanguage": "English",
+      "status": "Pending",
+      "createdAt": "2025-12-14T13:42:53.785Z",
+      "updatedAt": "2025-12-14T13:42:53.785Z"
+    },
+    {
+      "_id": "3",
+      "propertyCode": "gr",
+      "fullName": "KARTIK DUDEJA",
+      "countryCode": "+91",
+      "contactNumber": "917678620823",
+      "useWhatsApp": true,
+      "whatsappCountryCode": "+91",
+      "whatsappNumber": "",
+      "email": "kartiiksdudeja@gmail.com",
+      "company": "43fdb",
+      "designation": "b dfb",
+      "budget": "fbf",
+      "preferredDate": "2025-12-15",
+      "preferredTime": "10:00",
+      "preferredLanguage": "English",
+      "status": "Cancelled",
+      "createdAt": "2025-12-14T13:51:29.419Z",
+      "updatedAt": "2025-12-14T14:22:12.810Z"
+    }
+  ],
+  "lastId": 3
+}

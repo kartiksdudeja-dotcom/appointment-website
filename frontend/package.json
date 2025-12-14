@@ -1,0 +1,11 @@
+{
+  "name": "kd-asset-builder-booking-frontend",
+  "version": "1.0.0",
+  "description": "KD Asset Builder Appointment Booking Frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "KD Asset Builder",
+  "license": "ISC"
+}
