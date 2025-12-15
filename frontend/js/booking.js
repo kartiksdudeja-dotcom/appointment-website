@@ -128,68 +128,127 @@ function updateTimeDisplay() {
 async function handleFormSubmit(e) {
   e.preventDefault();
 
+  // Clear previous error highlights
+  clearErrorHighlights();
+
   const submitBtn = appointmentForm.querySelector('button[type="submit"]');
   const originalText = submitBtn.innerHTML;
-  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
-  submitBtn.disabled = true;
 
   const formData = {
     propertyCode: 'Not Specified',
-    fullName: document.getElementById('fullName').value.trim(),
-    countryCode: document.getElementById('countryCode').value,
-    contactNumber: document.getElementById('contactNumber').value.trim(),
-    useWhatsApp: document.getElementById('useWhatsApp').checked,
+    fullName: document.getElementById('fullName')?.value.trim() || '',
+    countryCode: document.getElementById('countryCode')?.value || '+91',
+    contactNumber: document.getElementById('contactNumber')?.value.trim() || '',
+    useWhatsApp: document.getElementById('useWhatsApp')?.checked || false,
     whatsappCountryCode: document.getElementById('whatsappCountryCode')?.value || '+91',
     whatsappNumber: document.getElementById('whatsappNumber')?.value.trim() || '',
-    email: document.getElementById('email').value.trim(),
-    company: document.getElementById('company').value.trim(),
-    designation: document.getElementById('designation').value.trim(),
-    budget: document.getElementById('budget').value.trim(),
-    preferredDate: document.getElementById('preferredDate').value,
-    preferredTime: document.getElementById('preferredTime').value,
-    preferredLanguage: document.querySelector('input[name="preferredLanguage"]:checked').value
+    email: document.getElementById('email')?.value.trim() || '',
+    company: document.getElementById('company')?.value.trim() || '',
+    designation: document.getElementById('designation')?.value.trim() || '',
+    budget: document.getElementById('budget')?.value.trim() || '',
+    preferredDate: document.getElementById('preferredDate')?.value || '',
+    preferredTime: document.getElementById('preferredTime')?.value || '',
+    preferredLanguage: document.querySelector('input[name="preferredLanguage"]:checked')?.value || 'English'
   };
 
-  // Validation
-  if (!formData.propertyCode || !formData.fullName || !formData.contactNumber || 
-      !formData.preferredDate || !formData.preferredTime) {
+  // Validation - Check required fields
+  const errors = [];
+  
+  if (!formData.fullName) {
+    errors.push('fullName');
+  }
+  if (!formData.contactNumber) {
+    errors.push('contactNumber');
+  }
+  if (!formData.preferredDate) {
+    errors.push('preferredDate');
+  }
+  if (!formData.preferredTime) {
+    errors.push('preferredTime');
+  }
+  if (!formData.budget) {
+    errors.push('budget');
+  }
+
+  // Highlight empty fields with red border
+  if (errors.length > 0) {
+    highlightErrors(errors);
     showError('Please fill in all required fields');
-    submitBtn.innerHTML = originalText;
-    submitBtn.disabled = false;
     return;
   }
 
   if (formData.contactNumber.length < 10) {
-    showError('Please enter a valid contact number');
-    submitBtn.innerHTML = originalText;
-    submitBtn.disabled = false;
+    document.getElementById('contactNumber').parentElement.classList.add('error');
+    showError('Please enter a valid contact number (10+ digits)');
     return;
   }
 
+  submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+  submitBtn.disabled = true;
+
   try {
+    // Create abort controller for timeout (10 seconds)
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    console.log('📤 Sending appointment data to:', `${API_BASE_URL}/appointments`);
+    console.log('📋 Form data:', formData);
+
     const response = await fetch(`${API_BASE_URL}/appointments`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(formData)
+      body: JSON.stringify(formData),
+      signal: controller.signal
     });
 
+    clearTimeout(timeoutId);
+    
+    console.log('📡 Response status:', response.status);
     const result = await response.json();
+    console.log('✅ Response data:', result);
 
     if (result.success) {
       showSuccess();
       resetForm();
+      toggleBookingForm(); // Close form after success
     } else {
       showError(result.message || 'Failed to book appointment');
     }
   } catch (error) {
-    console.error('Error:', error);
-    showError('Unable to connect to server. Please try again later.');
+    console.error('❌ Error:', error);
+    
+    if (error.name === 'AbortError') {
+      showError('Request timeout. Server not responding. Please check if backend is running and try again.');
+    } else {
+      showError('Unable to connect to server. Please try again later.');
+    }
   } finally {
     submitBtn.innerHTML = originalText;
     submitBtn.disabled = false;
   }
+}
+
+// Highlight empty required fields with red border
+function highlightErrors(errorFields) {
+  errorFields.forEach(fieldId => {
+    const field = document.getElementById(fieldId);
+    if (field) {
+      const inputGroup = field.parentElement;
+      if (inputGroup) {
+        inputGroup.classList.add('error');
+      }
+    }
+  });
+}
+
+// Clear error highlights
+function clearErrorHighlights() {
+  const errorElements = document.querySelectorAll('.input-group.error');
+  errorElements.forEach(el => {
+    el.classList.remove('error');
+  });
 }
 
 // ===== ACCORDION FORM TOGGLE =====

@@ -42,11 +42,15 @@ const validateAppointment = (data) => {
 // ===== CREATE APPOINTMENT =====
 router.post('/', (req, res) => {
   try {
+    console.log('📝 POST /appointments - Received request');
+    console.log('Request body:', JSON.stringify(req.body, null, 2));
+    
     const appointmentData = req.body;
     
     // ===== SECURITY VALIDATION =====
     const validation = validateAppointment(appointmentData);
     if (!validation.valid) {
+      console.log('❌ Validation failed:', validation.message);
       return res.status(400).json({
         success: false,
         message: validation.message
@@ -71,15 +75,19 @@ router.post('/', (req, res) => {
     db.appointments.push(newAppointment);
     writeDB(db);
     
+    console.log('✅ Appointment saved successfully:', newAppointment._id);
+    console.log('📊 Total appointments:', db.appointments.length);
+    
     res.status(201).json({
       success: true,
       message: 'Appointment booked successfully!',
       data: newAppointment
     });
   } catch (error) {
+    console.error('❌ Error booking appointment:', error);
     res.status(500).json({
       success: false,
-      message: 'Error booking appointment'
+      message: 'Error booking appointment: ' + error.message
     });
   }
 });

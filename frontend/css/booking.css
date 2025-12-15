@@ -360,6 +360,17 @@ a {
   box-shadow: 0 0 0 3px rgba(212, 168, 75, 0.1);
 }
 
+/* Error state for empty required fields */
+.input-group.error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.1);
+}
+
+.input-group.error:focus-within {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.2);
+}
+
 .input-group i {
   color: var(--text-muted);
   font-size: 16px;
